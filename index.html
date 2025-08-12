@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YOUTHMIND | Gençler için Psikolojik Destek</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Genel Stiller */
+        :root {
+            --primary-color: #5d5fef;
+            --secondary-color: #ff9f1c;
+            --dark-color: #2b2d42;
+            --light-color: #edf2f4;
+            --text-color: #333;
+            --text-light: #777;
+            --white: #fff;
+            --gray: #f5f5f5;
+            --dark-gray: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: #f8f9fa;
+            position: relative;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn.primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn.primary:hover {
+            background-color: var(--dark-color);
+            border-color: var(--dark-color);
+        }
+
+        .btn.secondary {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn.secondary:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* Balon Efekti İçin CSS */
+        .balloons-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            background-color: #ff9f1c;
+            border-radius: 50%;
+            bottom: -150px;
+            animation-duration: 15s;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Modal Stilleri */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        #pricingModal .modal-content {
+            max-width: 900px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .close-btn:hover {
+            color: var(--text-color);
+        }
+
+        /* Form Stilleri */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--dark-gray);
+            border-radius: 4px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        /* Navbar Stilleri */
+        .navbar {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            color: var(--text-color);
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: var(--light-color);
+            padding: 150px 0 80px;
+            margin-top: 70px;
+        }
+
+        .hero-section .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 50px;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* About Us Section */
+        .about-us {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .about-us .container {
+            display: flex;
+            align-items: flex-start;
+            gap: 50px;
+        }
+
+        .about-image-container {
+            flex: 1;
+            position: sticky;
+            top: 100px;
+            text-align: center;
+        }
+
+        .about-image-container img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content {
+            flex: 1;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 20px;
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .about-content p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background-color: var(--gray);
+            text-align: center;
+        }
+
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-member {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-icon {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            font-size: 80px;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            border: 5px solid var(--primary-color);
+        }
+
+        .team-member h3 {
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .team-member p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background-color: var(--gray);
+            text-align: center;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .feature-card h3 {
+            margin: 20px 0 15px;
+            color: var(--dark-color);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--white);
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            border: 1px solid var(--dark-gray);
+        }
+
+        .faq-question {
+            padding: 20px;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            cursor: pointer;
+            margin-bottom: 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background-color: #e2e6ea;
+        }
+
+        .faq-question:after {
+            content: '+';
+            position: absolute;
+            right: 20px;
+            font-size: 1.5rem;
+        }
+
+        .faq-item.active .faq-question:after {
+            content: '-';
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active {
+            border-color: var(--primary-color);
+        }
+        
+        .pricing-link {
+            font-weight: 600;
+            color: var(--primary-color);
+            cursor: pointer;
+            text-decoration: underline;
+        }
+        
+        /* Fiyatlandırma Kartları */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .pricing-card {
+            background-color: var(--gray);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--dark-gray);
+        }
+        
+        .pricing-card.highlight {
+            border-color: var(--primary-color);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card h3 {
+            color: var(--dark-color);
+            font-size: 1.8rem;
+        }
+        
+        .pricing-card .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 20px 0;
+        }
+        
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+        
+        .pricing-card ul {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-card ul li {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+        
+        .pricing-card ul li i {
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+
+        /* Articles Section */
+        .articles-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .article-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .article-image {
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .article-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .article-card:hover .article-image img {
+            transform: scale(1.05);
+        }
+
+        .article-content {
+            padding: 20px;
+        }
+
+        .article-content h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Map Section */
+        .map-section {
+            padding: 40px 0;
+            text-align: center;
+            background-color: var(--gray);
+        }
+
+        .map-container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 20px auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-logo .logo {
+            color: var(--white);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-links h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-contact {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-contact h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .footer-contact p {
+            color: var(--light-color);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-color);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Tasarım */
+        @media (max-width: 992px) {
+            .hero-section .container,
+            .about-us .container {
+                flex-direction: column;
+            }
+
+            .hero-content,
+            .about-content {
+                padding-right: 0;
+                margin-bottom: 50px;
+            }
+
+            .about-image-container {
+                position: static;
+                margin-bottom: 40px;
+            }
+
+            .about-content {
+                max-height: none;
+                overflow-y: visible;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .about-us .container {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .faq-question {
+                padding-right: 40px;
+            }
+
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balloons-container"></div>
+
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <i class="fas fa-brain logo-icon"></i>
+                <span>YOUTHMIND</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#anasayfa">Anasayfa</a></li>
+                <li><a href="#hakkimizda">Hakkımızda</a></li>
+                <li><a href="#ozellikler">Özellikler</a></li>
+                <li><a href="#ekibimiz">Ekibimiz</a></li>
+                <li><a href="#sss">SSS</a></li>
+                <li><a href="#iletisim">İletişim</a></li>
+                <li><a href="#" class="btn" id="loginBtn">Giriş Yap</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero-section" id="anasayfa">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Gençlerin Psikolojik Sağlığı İçin Burada</h1>
+                <p>AI destekli platformumuz ve uzman ekibimizle gençlerin ve ebeveynlerin yanındayız. Anonim ve güvenli bir ortamda destek alın.</p>
+                <div class="hero-buttons">
+                    <button class="btn primary" id="registerBtn">Hemen Başla</button>
+                    <button class="btn secondary" id="moreInfoBtn">Daha Fazla Bilgi</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Gençler için Psikolojik Destek">
+            </div>
+        </div>
+    </header>
+
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>YOUTHMIND'e Kayıt Ol</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullname">Ad Soyad</label>
+                    <input type="text" id="fullname" name="fullname" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta Adresi</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon Numarası</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Parola</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="parentInfo" name="parentInfo">
+                        <label for="parentInfo">Ebeveyn bilgilerimi de eklemek istiyorum</label>
+                    </div>
+                </div>
+                <div id="parentFields" style="display: none;">
+                    <div class="form-group">
+                        <label for="parentName">Ebeveyn Ad Soyad</label>
+                        <input type="text" id="parentName" name="parentName">
+                    </div>
+                    <div class="form-group">
+                        <label for="parentPhone">Ebeveyn Telefon Numarası</label>
+                        <input type="tel" id="parentPhone" name="parentPhone">
+                    </div>
+                </div>
+                <button type="submit" class="btn primary">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>Daha Fazla Bilgi</h2>
+            <p>YOUTHMIND hakkında daha fazla bilgi almak için bizimle iletişime geçebilirsiniz.</p>
+            <p><strong>Telefon:</strong> 0 850 123 45 67</p>
+            <p><strong>E-posta:</strong> info@youthmind.org</p>
+            <p><strong>Çalışma Saatleri:</strong> Hafta içi 09:00 - 18:00</p>
+        </div>
+    </div>
+
+    <div id="aiSupportModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>AI Destek Randevusu Oluştur</h2>
+            <p>AI destekli sohbet sistemimizle 7/24 anında destek alabilirsiniz. Aşağıdaki formu doldurarak randevunuzu oluşturabilirsiniz.</p>
+            <form id="aiSupportForm">
+                <div class="form-group">
+                    <label for="aiName">Ad Soyad</label>
+                    <input type="text" id="aiName" name="aiName" required>
+                </div>
+                <div class="form-group">
+                    <label for="aiEmail">E-posta Adresi</label>
+                    <input type="email" id="aiEmail" name="aiEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="aiDate">Tercih Ettiğiniz Tarih</label>
+                    <input type="date" id="aiDate" name="aiDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="aiTime">Tercih Ettiğiniz Saat</label>
+                    <input type="time" id="aiTime" name="aiTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="aiTopic">Konu Başlığı</label>
+                    <input type="text" id="aiTopic" name="aiTopic" required>
+                </div>
+                <button type="submit" class="btn primary">Randevu Oluştur</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="expertModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>Uzman Görüşü Randevusu</h2>
+            <p>Uzmanlarımızla 09:00 - 18:00 saatleri arasında randevu oluşturabilirsiniz.</p>
+            <form id="expertForm">
+                <div class="form-group">
+                    <label for="expertName">Ad Soyad</label>
+                    <input type="text" id="expertName" name="expertName" required>
+                </div>
+                <div class="form-group">
+                    <label for="expertEmail">E-posta Adresi</label>
+                    <input type="email" id="expertEmail" name="expertEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="expertDate">Randevu Tarihi</label>
+                    <input type="date" id="expertDate" name="expertDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="expertTime">Randevu Saati (09:00-18:00 arası)</label>
+                    <select id="expertTime" name="expertTime" required>
+                        <option value="">Saat Seçiniz</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                        <option value="17:00">17:00</option>
+                        <option value="18:00">18:00</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="expertType">Uzman Türü</label>
+                    <select id="expertType" name="expertType" required>
+                        <option value="">Seçiniz</option>
+                        <option value="psikolog">Psikolog</option>
+                        <option value="psikiyatrist">Psikiyatrist</option>
+                        <option value="aile-terapisti">Aile Terapisti</option>
+                        <option value="ergen-danismani">Ergen Danışmanı</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary">Randevu Al</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="parentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>Ebeveyn Desteği Kaynakları</h2>
+            <p>Çocuğunuzun psikolojik gelişimi hakkında bilgi edinebileceğiniz makaleler ve kaynaklar:</p>
+
+            <div class="articles-container">
+                <div class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Ergenlik Dönemi">
+                    </div>
+                    <div class="article-content">
+                        <h3>Ergenlik Döneminde İletişim</h3>
+                        <div class="article-meta">
+                            <span>Dr. Ayşe Yılmaz</span>
+                            <span>15 Mayıs 2023</span>
+                        </div>
+                        <p>Ergenlik dönemindeki çocuğunuzla sağlıklı iletişim kurmanın yolları...</p>
+                        <a href="#" class="read-more">Devamını Oku</a>
+                    </div>
+                </div>
+
+                <div class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1541178735493-479c1a27ed24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Sosyal Medya">
+                    </div>
+                    <div class="article-content">
+                        <h3>Sosyal Medya ve Gençler</h3>
+                        <div class="article-meta">
+                            <span>Uzm. Psk. Canan Ak</span>
+                            <span>22 Nisan 2023</span>
+                        </div>
+                        <p>Gençlerin sosyal medya kullanımını nasıl yönetebilirsiniz?</p>
+                        <a href="#" class="read-more">Devamını Oku</a>
+                    </div>
+                </div>
+
+                <div class="article-card">
+                    <div class="article-image">
+                        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Akademik Baskı">
+                    </div>
+                    <div class="article-content">
+                        <h3>Akademik Baskıyı Yönetme</h3>
+                        <div class="article-meta">
+                            <span>Prof. Mehmet Kaya</span>
+                            <span>10 Mart 2023</span>
+                        </div>
+                        <p>Çocuğunuzun akademik baskıyla başa çıkmasına nasıl yardımcı olabilirsiniz?</p>
+                        <a href="#" class="read-more">Devamını Oku</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="pricingModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">×</span>
+            <h2>Fiyatlandırma Paketlerimiz</h2>
+            <p class="subtitle" style="margin-bottom: 20px;">İhtiyaçlarınıza uygun bir paket seçin</p>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Temel Paket</h3>
+                    <p class="price">250 TL<span>/ay</span></p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 1 Adet Uzman Görüşü (30 dk)</li>
+                        <li><i class="fas fa-check"></i> 7/24 AI Sohbet Desteği</li>
+                        <li><i class="fas fa-check"></i> Tüm Makale ve Rehberlere Erişim</li>
+                        <li><i class="fas fa-times"></i> Ekip Üyeleriyle Birebir Görüşme</li>
+                        <li><i class="fas fa-times"></i> Aile Terapisi Desteği</li>
+                    </ul>
+                    <a href="#" class="btn primary">Paketi Seç</a>
+                </div>
+                <div class="pricing-card highlight">
+                    <h3>Standart Paket</h3>
+                    <p class="price">500 TL<span>/ay</span></p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> 4 Adet Uzman Görüşü (45 dk)</li>
+                        <li><i class="fas fa-check"></i> 7/24 AI Sohbet Desteği</li>
+                        <li><i class="fas fa-check"></i> Tüm Makale ve Rehberlere Erişim</li>
+                        <li><i class="fas fa-check"></i> Aile Terapisi Desteği</li>
+                        <li><i class="fas fa-times"></i> Grup Terapisi Katılımı</li>
+                    </ul>
+                    <a href="#" class="btn primary">Paketi Seç</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Premium Paket</h3>
+                    <p class="price">750 TL<span>/ay</span></p>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Sınırsız Uzman Görüşmesi (60 dk)</li>
+                        <li><i class="fas fa-check"></i> 7/24 AI Sohbet Desteği</li>
+                        <li><i class="fas fa-check"></i> Tüm Makale ve Rehberlere Erişim</li>
+                        <li><i class="fas fa-check"></i> Aile Terapisi Desteği</li>
+                        <li><i class="fas fa-check"></i> Grup Terapisi Katılımı</li>
+                    </ul>
+                    <a href="#" class="btn primary">Paketi Seç</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <section class="about-us section-padding" id="hakkimizda">
+        <div class="container">
+            <div class="about-image-container">
+                <img src="assets/skills-min.png" alt="Hakkımızda Fotoğrafı">
+            </div>
+            <div class="about-content">
+                <h2>Hakkımızda</h2>
+                <p>Küresel sorunlardan biri de gençlikte oluşan psikolojik sorunlardır. Bu sorunların yoğunluğunu önemsemez ancak ilerleyen zamanlarda bastırılan duygular elbet bir gün dünyasının ortaya çıkabiliyor ve travma olarak kişinin yerini bulabiliyor. Bu durum aynı zamanda zincirleme bir soruna dönüşerek bir sonraki nesillere de etkisi olduğu gözlemlenmiştir. Ayrıca dünyanın geleceği için belli bir bilince sahip olmalarını düşünüyorum. Günümüz dünyasında çoğu çocuk ve genç sanal ortamda maruz kalmak ve beraberinde kontrol edilemeyen bir bağımlılık ortaya çıkıyor. Dünya her geçen gün daha da gelişiyor ve rekabet artıyor. Bu yüzden çoğu gencin üzerinde yoğun bir akademik baskının da olduğunu görüyoruz. Tüm bu olumsuz durumlar ergenlik döneminin de vermiş olduğu bir duyguyla beraberlik nefretinin ön plana çıkmasını sağlıyor. Aslında tüm bunları gençlerin içindeki motivasyon eksikliğinin nedeni. Aynı zamanda rol modelleri, özellikle de anne babalar, yetersiz kalabiliyor. Bu şekilde gençlerin hayatları ve yaşanan olaylara karşı duyarlı olmama durumları yaşanıyor. Bahsettiğimiz rol modelinin eksikliğini ele alması durumunda aslında bunun zincirleme bir olay olduğunu anlayabiliriz. Yani şu an anne baba olan kişiler de aslında kendi anne babalarından bu şekilde görüldüğü için bu şekilde sergilerler ve bu olay böyle devam eder. Peki gerçekten bir genç dünya için ne kadar önemlidir? Bu dünyayı taşıyacak kişilerdir. Bireylerin dinamik kalması, erdem sahibi bireylerin olması demek dünya için de demektir. Bir sonraki nesiller de aynı eğitimle bir önceki nesillerde olduğu gibi iyi bir nesil olabilir böyle devam eder. Bu sayede insanlar dünyayı değiştirebilecek, daha iyiye yönlendirebilecek güce sahiptirler. Bunun bilincini sağlamak da sorunun çözülmesine büyük oranda yardım eder. Tüm bu sebeplerden dolayı gençlerin daha iyi bir psikolojiye sahip olmalarını istedim. Aynı zamanda çocuklara da bir rehber sağlanmasını istedim. Bu sayede AI destekli gönüllü insanların da bulunduğu bir terapi ortamında buluşmaya karar verdim. Bu platform sayesinde isterseniz bir yapay zekayla konuşabilir, isterseniz de gönüllü terapistlerimizle konuşabilirsiniz. Hayatınızda neye ihtiyacınız varsa ona uygun cevapları bulabileceğiniz bir sayfa oluşturdum. Daha güzel bir dünyada...
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="team-section section-padding" id="ekibimiz">
+        <div class="container">
+            <h2>Ekibimiz</h2>
+            <p class="subtitle">Gençlerin yanında olan gönüllü uzmanlarımız</p>
+            <div class="team-container">
+                <div class="team-member">
+                    <div class="team-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Çocuk ve Ergen Terapistleri</h3>
+                    <p>Gençlerin gelişim süreçlerine özel olarak destek veren uzmanlarımız.</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Aile Terapistleri</h3>
+                    <p>Aile içi iletişim sorunları ve ebeveyn-çocuk ilişkileri üzerine odaklanan uzmanlarımız.</p>
+                </div>
+                <div class="team-member">
+                    <div class="team-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3>Okul Danışmanları</h3>
+                    <p>Akademik ve sosyal sorunlar, motivasyon eksikliği gibi konularda rehberlik eden uzmanlarımız.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="ozellikler">
+        <div class="container">
+            <h2>Platform Özelliklerimiz</h2>
+            <p class="subtitle">Gençler ve ebeveynler için özel olarak tasarlanmış hizmetlerimiz</p>
+            <div class="grid-container">
+                <div class="feature-card" id="aiSupportCard">
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="AI Destekli Sohbet">
+                    <h3>AI Destekli Sohbet</h3>
+                    <p>7/24 erişilebilen yapay zeka destekli sohbet sistemi ile anında destek alın.</p>
+                </div>
+                <div class="feature-card" id="expertCard">
+                    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Uzman Görüşü">
+                    <h3>Uzman Görüşü</h3>
+                    <p>Gönüllü psikologlarımızla randevu alarak profesyonel destek sağlayın.</p>
+                </div>
+                <div class="feature-card" id="parentCard">
+                    <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Ebeveyn Rehberi">
+                    <h3>Ebeveyn Rehberi</h3>
+                    <p>Çocuğunuzun psikolojik gelişimi hakkında bilgi edinebileceğiniz makaleler.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section section-padding" id="sss">
+        <div class="container">
+            <h2>Sıkça Sorulan Sorular</h2>
+            <p class="subtitle">Aklınızdaki sorulara hızlı cevaplar</p>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h3 class="faq-question">Platformunuz ücretli mi?</h3>
+                    <div class="faq-answer">
+                        <p>Evet, ücretlidir. <a href="#" class="pricing-link" id="showPricingBtn">Paketleri görmek için tıklayınız.</a></p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Anonim kalmak mümkün mü?</h3>
+                    <div class="faq-answer">
+                        <p>Evet, anonim kalmak mümkündür. İsim ve iletişim bilgilerini paylaşmak zorunda değilsiniz.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Ebeveynimin platforma katıldığımdan haberi olur mu?</h3>
+                    <div class="faq-answer">
+                        <p>Kaydolurken ebeveyninizin telefon numarasını girerseniz, size bir mesaj gider ve onay alınır. Bu sayede haberdar olurlar.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <h3 class="faq-question">Acil bir durumda kimden destek alabilirim?</h3>
+                    <div class="faq-answer">
+                        <p>Türkiye için ALO 144 veya ALO 183 numaralarını arayabilirsiniz. Arzu ederseniz o an gönüllülerimizden destek alabilirsiniz.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="container">
+            <h2>Bize Ulaşın</h2>
+            <p class="subtitle">Ofisimizin konumunu haritada görebilirsiniz</p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1530932.1706689882!2d32.74836691659972!3d39.92553365977926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cf2d3083652f1b%3A0x7d90d7977a456577!2sKayseri%2C%20Kayseri%20Merkez%2FKayseri!5e0!3m2!1str!2str!4v1691234567890!5m2!1str!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer" id="iletisim">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <a href="#" class="logo">
+                        <i class="fas fa-brain logo-icon"></i>
+                        <span>YOUTHMIND</span>
+                    </a>
+                    <p>Gençlerin ve ailelerinin psikolojik sağlığını desteklemek için yenilikçi bir platform.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Hızlı Menü</h3>
+                    <ul>
+                        <li><a href="#anasayfa">Anasayfa</a></li>
+                        <li><a href="#hakkimizda">Hakkımızda</a></li>
+                        <li><a href="#ozellikler">Özellikler</a></li>
+                        <li><a href="#ekibimiz">Ekibimiz</a></li>
+                        <li><a href="#sss">SSS</a></li>
+                        <li><a href="#iletisim">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>Bize Ulaşın</h3>
+                    <p><i class="fas fa-phone"></i> 0 850 123 45 67</p>
+                    <p><i class="fas fa-envelope"></i> info@youthmind.org</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Örnek Mah. Örnek Cad. No: 123, İstanbul</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2025 YOUTHMIND. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal İşlemleri
+        const registerBtn = document.getElementById('registerBtn');
+        const moreInfoBtn = document.getElementById('moreInfoBtn');
+        const aiSupportCard = document.getElementById('aiSupportCard');
+        const expertCard = document.getElementById('expertCard');
+        const parentCard = document.getElementById('parentCard');
+
+        const registerModal = document.getElementById('registerModal');
+        const infoModal = document.getElementById('infoModal');
+        const aiSupportModal = document.getElementById('aiSupportModal');
+        const expertModal = document.getElementById('expertModal');
+        const parentModal = document.getElementById('parentModal');
+        const pricingModal = document.getElementById('pricingModal');
+        const showPricingBtn = document.getElementById('showPricingBtn');
+
+        const closeBtns = document.querySelectorAll('.close-btn');
+
+        // Modal açma fonksiyonları
+        registerBtn.addEventListener('click', () => {
+            registerModal.style.display = 'block';
+        });
+
+        moreInfoBtn.addEventListener('click', () => {
+            infoModal.style.display = 'block';
+        });
+
+        aiSupportCard.addEventListener('click', () => {
+            aiSupportModal.style.display = 'block';
+        });
+
+        expertCard.addEventListener('click', () => {
+            expertModal.style.display = 'block';
+        });
+
+        parentCard.addEventListener('click', () => {
+            parentModal.style.display = 'block';
+        });
+        
+        showPricingBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            pricingModal.style.display = 'block';
+        });
+
+
+        // Modal kapatma fonksiyonları
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const modal = btn.closest('.modal');
+                modal.style.display = 'none';
+            });
+        });
+
+        // Dışarı tıklandığında modalı kapat
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+
+        // Ebeveyn bilgisi checkbox'ı
+        const parentInfoCheckbox = document.getElementById('parentInfo');
+        const parentFields = document.getElementById('parentFields');
+
+        parentInfoCheckbox.addEventListener('change', () => {
+            if (parentInfoCheckbox.checked) {
+                parentFields.style.display = 'block';
+            } else {
+                parentFields.style.display = 'none';
+            }
+        });
+
+        // Form submit işlemleri
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Kaydınız başarıyla alınmıştır!');
+            registerModal.style.display = 'none';
+        });
+
+        document.getElementById('aiSupportForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('AI destek randevunuz başarıyla oluşturulmuştur!');
+            aiSupportModal.style.display = 'none';
+        });
+
+        document.getElementById('expertForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Uzman randevunuz başarıyla oluşturulmuştur!');
+            expertModal.style.display = 'none';
+        });
+
+        // FAQ açılıp kapanması
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const parentItem = question.parentElement;
+
+                // Eğer zaten açıksa kapat
+                if (parentItem.classList.contains('active')) {
+                    parentItem.classList.remove('active');
+                    answer.style.maxHeight = null;
+                } else {
+                    // Diğerlerini kapat
+                    document.querySelectorAll('.faq-item').forEach(item => {
+                        item.classList.remove('active');
+                        item.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+                    // Tıklananı aç
+                    parentItem.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                }
+            });
+        });
+
+        // Balon efekti için JavaScript
+        document.addEventListener('DOMContentLoaded', () => {
+            const colors = ['#ff9f1c', '#5d5fef', '#e76f51', '#2a9d8f', '#f4a261'];
+            const balloonsContainer = document.querySelector('.balloons-container');
+            const numberOfBalloons = 20;
+
+            function createBalloon() {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+
+                const size = Math.random() * 50 + 20;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const duration = Math.random() * 10 + 15;
+                const leftPosition = Math.random() * 100;
+
+                balloon.style.width = `${size}px`;
+                balloon.style.height = `${size}px`;
+                balloon.style.backgroundColor = color;
+                balloon.style.left = `${leftPosition}vw`;
+                balloon.style.animationName = 'rise';
+                balloon.style.animationDuration = `${duration}s`;
+                balloon.style.animationDelay = `-${Math.random() * duration}s`;
+
+                balloonsContainer.appendChild(balloon);
+
+                balloon.addEventListener('animationend', () => {
+                    balloon.remove();
+                    createBalloon();
+                });
+            }
+
+            for (let i = 0; i < numberOfBalloons; i++) {
+                createBalloon();
+            }
+        });
+    </script>
+</body>
+</html>
